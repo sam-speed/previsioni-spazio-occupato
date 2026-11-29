@@ -21,13 +21,15 @@ def mega_from_byte(bytes_totali):
 def giga_from_byte(bytes_totali):
     return bytes_totali / (1024 * 1024 * 1024)
 
-def main():
-    main_directory = "/run/media/LB/LB_09_872gb/Archivio LB" 
+def get_subdirectory(main_directory): 
 
     for i in os.scandir(main_directory):
 
         if i.is_dir():
             print(i.name)
-    
+
+def main():
+    print("Ciao")
+
 if __name__ == "__main__":
     main()
