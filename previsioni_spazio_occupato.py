@@ -3,7 +3,7 @@ import os
 def get_dir_size(path):
     total_size = 0
     try:
-        for dirpath, filenames in os.walk(path):
+        for dirpath, _, filenames in os.walk(path):
             for file in filenames:
                 file_path = os.path.join(dirpath, file)
                 
@@ -21,15 +21,21 @@ def mega_from_byte(bytes_totali):
 def giga_from_byte(bytes_totali):
     return bytes_totali / (1024 * 1024 * 1024)
 
-def get_subdirectory(main_directory): 
+def stampa_formattata_directory(directory):
+    print(f"Analisi delle sottocartelle in: {directory}\n")
+    
+    if not os.path.exists(directory):
+        print("La cartella specificata non esiste.")
+        return
 
-    for i in os.scandir(main_directory):
-
+    for i in os.scandir(directory):
         if i.is_dir():
-            print(i.name)
+            mega_dimension = mega_from_byte(get_dir_size(i.path))
+            print(f"📁 {i.name} -- {mega_dimension:.2f} MB")
 
 def main():
-    print("Ciao")
-
+    cartella = "/run/media/LB/LB_09_872gb/Archivio LB"
+    stampa_formattata_directory(cartella)
+    
 if __name__ == "__main__":
     main()
