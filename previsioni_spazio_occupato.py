@@ -28,14 +28,19 @@ def stampa_formattata_directory(directory):
         print("La cartella specificata non esiste.")
         return
 
+    total_mega_dimension = 0
+
     for i in os.scandir(directory):
         if i.is_dir():
             mega_dimension = mega_from_byte(get_dir_size(i.path))
+            total_mega_dimension += mega_dimension
             print(f"📁 {i.name} -- {mega_dimension:.2f} MB")
+
+    print(f"La dimensine totale in mega è {total_mega_dimension}, {total_mega_dimension/1024} giga")
 
 def main():
     cartella = "/run/media/LB/LB_09_872gb/Archivio LB"
     stampa_formattata_directory(cartella)
-    
+
 if __name__ == "__main__":
     main()
