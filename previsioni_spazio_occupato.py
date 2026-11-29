@@ -3,7 +3,7 @@ import os
 def get_dir_size(path):
     total_size = 0
     try:
-        for dirpath, dirnames, filenames in os.walk(path):
+        for dirpath, filenames in os.walk(path):
             for file in filenames:
                 file_path = os.path.join(dirpath, file)
                 
@@ -15,18 +15,19 @@ def get_dir_size(path):
         
     return total_size
 
+def mega_from_byte(bytes_totali):
+    return bytes_totali / (1024 * 1024)
+    
+def giga_from_byte(bytes_totali):
+    return bytes_totali / (1024 * 1024 * 1024)
+
 def main():
-    cartella = "/home/LB/Downloads" 
+    main_directory = "/run/media/LB/LB_09_872gb/Archivio LB" 
 
-    bytes_totali = get_dir_size(cartella)
+    for i in os.scandir(main_directory):
 
-    mb_totali = bytes_totali / (1024 * 1024)
-    gb_totali = bytes_totali / (1024 * 1024 * 1024)
-
-    print(f"Dimensione in Byte: {bytes_totali:,} bytes")
-    print(f"Dimensione in MB: {mb_totali:.2f} MB")
-    if gb_totali >= 1:
-        print(f"Dimensione in GB: {gb_totali:.2f} GB")
-
+        if i.is_dir():
+            print(i.name)
+    
 if __name__ == "__main__":
     main()
