@@ -40,7 +40,7 @@ def shoty_analys_directory(directory):
             mega_dimension = mega_from_byte(get_dir_size(i.path))
             total_mega_dimension += mega_dimension
             directory_count += 1
-            print(f"📁 {i.name} -- {mega_dimension:.2f} MB")
+            print(f"{i.name} -- {mega_dimension:.2f} MB")
 
     print(f"La dimensine totale in mega è {total_mega_dimension}, {total_mega_dimension/1024} giga. La media è di {average_directory_dimension(directory_count, total_mega_dimension)} giga per cartella. ")
 
