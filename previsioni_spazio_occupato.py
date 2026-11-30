@@ -43,9 +43,11 @@ def stampa_formattata_directory(directory):
 def average_directory_dimension(n_directory, total_dimension):
     return n_directory / total_dimension
 
+def directory_year(nome_cartella):
+    return int(nome_cartella[:4])
+
 def main():
-    cartella = "/run/media/LB/LB_09_872gb/Archivio LB"
-    stampa_formattata_directory(cartella)
+    print(directory_year("2021_Testi"))
 
 if __name__ == "__main__":
     main()
