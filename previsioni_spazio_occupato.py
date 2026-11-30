@@ -21,7 +21,7 @@ def mega_from_byte(bytes_totali):
 def giga_from_byte(bytes_totali):
     return bytes_totali / (1024 * 1024 * 1024)
 
-def stampa_formattata_directory(directory):
+def shoty_analys_directory(directory):
     print(f"Analisi delle sottocartelle in: {directory}\n")
     
     if not os.path.exists(directory):
@@ -46,8 +46,25 @@ def average_directory_dimension(n_directory, total_dimension):
 def directory_year(nome_cartella):
     return int(nome_cartella[:4])
 
+def counter_sub_directory_year(year, path):
+    directory_count = 0
+    for i in os.scandir(path):
+        if i.is_dir():
+            try:
+                subdirectory_year = directory_year(i.name)
+                if subdirectory_year == year:
+                    directory_count += 1
+            except (ValueError, IndexError):
+                pass
+    return directory_count
+
 def main():
-    print(directory_year("2021_Testi"))
+    directory = "/run/media/LB/LB_09_872gb/Archivio LB/"
+    year = 2021
+    nome_cartella_base = os.path.basename(os.path.normpath(directory))
+    
+    totale = counter_sub_directory_year(year, directory)
+    print(f"Le directory del {year} nella cartella {nome_cartella_base} sono {totale}")
 
 if __name__ == "__main__":
     main()
