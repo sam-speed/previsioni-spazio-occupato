@@ -97,10 +97,29 @@ def overview(path, start_year=2017, end_year = 0):
     print("-" * 50)
     print(f"TOTALE COMPLESSIVO: {main_project_counter} progetti -- {main_gb_total:.2f} GB ({main_gb_total / 1024:.2f} TB)")
 
+def analytics_average(path, years):
+    today_year = date.today().year
+    main_project_counter = 0
+    main_gb_total = 0
+    
+    start_loop = today_year - 1
+    end_loop = today_year - 1 - years
+    
+    for i in range(start_loop, end_loop, -1):
+        project_counter, peso_bytes = counter_sub_directory_year(i, path)
+        gb_weight = giga_from_byte(peso_bytes)
+        main_project_counter += project_counter
+        main_gb_total += gb_weight
+        
+    average_gb_year = main_gb_total / years
+    print(f"Media GB aggiunti all'anno (ultimi {years} anni): {average_gb_year:.2f} GB")
+    
+    return average_gb_year
+
 def main():
     directory_path = "/run/media/LB/LB_09_872gb/Archivio LB/"
 
-    overview(directory_path, start_year=2017)
+    analytics_average(directory_path, 2)
 
 if __name__ == "__main__":
     main()
