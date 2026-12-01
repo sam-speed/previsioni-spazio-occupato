@@ -45,7 +45,7 @@ def shoty_analys_directory(directory):
     print(f"La dimensine totale in mega è {total_mega_dimension}, {total_mega_dimension/1024} giga. La media è di {average_directory_dimension(directory_count, total_mega_dimension)} giga per cartella. ")
 
 def average_directory_dimension(n_directory, total_dimension):
-    return n_directory / total_dimension
+    return total_dimension / n_directory
 
 def directory_year(nome_cartella):
     return int(nome_cartella[:4])
@@ -116,9 +116,13 @@ def analytics_average(path, years):
     
     return average_gb_year
 
+def future_gb_dimension(actual_byte_dimension, year, average_gb_year):
+    return average_gb_year * (year - date.today().year) + giga_from_byte(actual_byte_dimension)
+
 def main():
     directory_path = "/run/media/LB/LB_09_872gb/Archivio LB/"
-
+    year = 2030
+    print(f"Dimensione di {directory_name(directory_path)} nel {year}:\n{future_gb_dimension(get_dir_size(directory_path), year, analytics_average(directory_path, 2)):.2f}")
     analytics_average(directory_path, 2)
 
 if __name__ == "__main__":
