@@ -120,9 +120,15 @@ def future_gb_dimension(actual_byte_dimension, year, average_gb_year):
 
 def main():
     directory_path = "/run/media/LB/LB_09_872gb/Archivio LB/"
-    year = 2090
-    print(f"Dimensione di {directory_name(directory_path)} nel {year}:\n{future_gb_dimension(get_dir_size(directory_path), year, analytics_average(directory_path, 1)):.2f}")
-    analytics_average(directory_path, 2)
+    today_year = date.today().year
+    
+    print("Calcolo dimensione attuale della cartella...")
+    actual_size = get_dir_size(directory_path)
+    avg_growth = analytics_average(directory_path, 3)
+    
+    for year in range(today_year, today_year + 51, 10):
+        future_size = future_gb_dimension(actual_size, year, avg_growth)
+        print(f"Dimensione di {directory_name(directory_path)} nel {year}: {future_size:.2f} GB")
 
 if __name__ == "__main__":
     main()
