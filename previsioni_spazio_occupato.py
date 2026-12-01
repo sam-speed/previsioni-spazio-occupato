@@ -112,7 +112,6 @@ def analytics_average(path, years):
         main_gb_total += gb_weight
         
     average_gb_year = main_gb_total / years
-    print(f"Media GB aggiunti all'anno (ultimi {years} anni): {average_gb_year:.2f} GB")
     
     return average_gb_year
 
@@ -121,8 +120,8 @@ def future_gb_dimension(actual_byte_dimension, year, average_gb_year):
 
 def main():
     directory_path = "/run/media/LB/LB_09_872gb/Archivio LB/"
-    year = 2050
-    print(f"Dimensione di {directory_name(directory_path)} nel {year}:\n{future_gb_dimension(get_dir_size(directory_path), year, analytics_average(directory_path, 2)):.2f}")
+    year = 2090
+    print(f"Dimensione di {directory_name(directory_path)} nel {year}:\n{future_gb_dimension(get_dir_size(directory_path), year, analytics_average(directory_path, 1)):.2f}")
     analytics_average(directory_path, 2)
 
 if __name__ == "__main__":
