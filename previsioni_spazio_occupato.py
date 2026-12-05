@@ -1,6 +1,8 @@
 import os
 from datetime import date
 
+import convertions
+
 def get_dir_size(path):
     total_size = 0
     try:
@@ -16,15 +18,6 @@ def get_dir_size(path):
         
     return total_size
 
-def mega_from_byte(bytes_totali):
-    return bytes_totali / (1024 * 1024)
-    
-def giga_from_byte(bytes_totali):
-    return bytes_totali / (1024 * 1024 * 1024)
-
-def tera_from_byte(bytes_totali):
-    return bytes_totali / (1024 * 1024 * 1024 * 1024)
-
 def shoty_analys_directory(directory):
     print(f"Analisi delle sottocartelle in: {directory}\n")
     
@@ -37,7 +30,7 @@ def shoty_analys_directory(directory):
 
     for i in os.scandir(directory):
         if i.is_dir():
-            mega_dimension = mega_from_byte(get_dir_size(i.path))
+            mega_dimension = convertions.mega_from_byte(get_dir_size(i.path))
             total_mega_dimension += mega_dimension
             directory_count += 1
             print(f"{i.name} -- {mega_dimension:.2f} MB")
@@ -81,7 +74,7 @@ def overview(path, start_year=2017, end_year = 0):
 
     for anno in range(start_year, end_year + 1):
         project_counter, peso_bytes = counter_sub_directory_year(anno, path)
-        gb_weight = giga_from_byte(peso_bytes)
+        gb_weight = convertions.giga_from_byte(peso_bytes)
         
         main_project_counter += project_counter
         main_gb_total += gb_weight
@@ -107,7 +100,7 @@ def analytics_average(path, years):
     
     for i in range(start_loop, end_loop, -1):
         project_counter, peso_bytes = counter_sub_directory_year(i, path)
-        gb_weight = giga_from_byte(peso_bytes)
+        gb_weight = convertions.giga_from_byte(peso_bytes)
         main_project_counter += project_counter
         main_gb_total += gb_weight
         
@@ -116,7 +109,7 @@ def analytics_average(path, years):
     return average_gb_year
 
 def future_gb_dimension(actual_byte_dimension, year, average_gb_year):
-    return average_gb_year * (year - date.today().year) + giga_from_byte(actual_byte_dimension)
+    return average_gb_year * (year - date.today().year) + convertions.giga_from_byte(actual_byte_dimension)
 
 def main():
     directory_path = "/home/samspeed711/Simulazione archivio"
