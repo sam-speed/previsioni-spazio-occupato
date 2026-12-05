@@ -72,8 +72,8 @@ def overview(path, start_year=2017, end_year = 0):
     main_project_counter = 0
     main_gb_total = 0
 
-    for anno in range(start_year, end_year + 1):
-        project_counter, peso_bytes = counter_sub_directory_year(anno, path)
+    for year in range(start_year, end_year + 1):
+        project_counter, peso_bytes = counter_sub_directory_year(year, path)
         gb_weight = convertions.giga_from_byte(peso_bytes)
         
         main_project_counter += project_counter
@@ -81,14 +81,24 @@ def overview(path, start_year=2017, end_year = 0):
         
         if project_counter > 0:
             if project_counter == 1:
-                print(f"Anno {anno}: {project_counter} progetto -- {gb_weight:.2f} GB")
+                print(f"Anno {year}: {project_counter} progetto -- {gb_weight:.2f} GB")
             else:
-                print(f"Anno {anno}: {project_counter} progetti -- {gb_weight:.2f} GB")
+                print(f"Anno {year}: {project_counter} progetti -- {gb_weight:.2f} GB")
         else:
-            print(f"Anno {anno}: Nessun progetto")
-            
+            print(f"Anno {year}: Nessun progetto")
+
+        if project_counter == 0:
+            average_dimension_year = 0
+        else:
+            average_dimension_year = average_directory_dimension(gb_weight, project_counter)
+
+        print(f"La dimensione media delle directory del {year}: {average_dimension_year:.2f}")
+
     print("-" * 50)
     print(f"TOTALE COMPLESSIVO: {main_project_counter} progetti -- {main_gb_total:.2f} GB ({main_gb_total / 1024:.2f} TB)")
+    global_average = average_directory_dimension(main_gb_total, main_project_counter)
+
+    print(f"Dimensine media delle sub-directory: {global_average:.2f}")
 
 def analytics_average(path, years):
     today_year = date.today().year
@@ -123,5 +133,8 @@ def main():
         future_size = future_gb_dimension(actual_size, year, avg_growth)
         print(f"Dimensione di {directory_name(directory_path)} nel {year}: {future_size:.2f} GB")
 
+def main1():
+    overview("/home/samspeed711/Simulazione archivio")
+
 if __name__ == "__main__":
-    main()
+    main1()
