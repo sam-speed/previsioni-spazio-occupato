@@ -119,7 +119,7 @@ def future_gb_dimension(actual_byte_dimension, year, average_gb_year):
     return average_gb_year * (year - date.today().year) + giga_from_byte(actual_byte_dimension)
 
 def main():
-    directory_path = "/run/media/LB/LB_09_872gb/Archivio LB/"
+    directory_path = "/home/samspeed711/Simulazione archivio"
     today_year = date.today().year
     
     print("Calcolo dimensione attuale della cartella...")
