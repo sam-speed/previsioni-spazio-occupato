@@ -90,7 +90,7 @@ def overview(path, start_year=2017, end_year = 0):
         if project_counter == 0:
             average_dimension_year = 0
         else:
-            average_dimension_year = average_directory_dimension(gb_weight, project_counter)
+            average_dimension_year = average_directory_dimension(project_counter, gb_weight)
 
         print(f"La dimensione media delle directory del {year}: {average_dimension_year:.2f}")
 
@@ -122,7 +122,7 @@ def future_gb_dimension(actual_byte_dimension, year, average_gb_year):
     return average_gb_year * (year - date.today().year) + convertions.giga_from_byte(actual_byte_dimension)
 
 def main():
-    directory_path = "/home/samspeed711/Simulazione archivio"
+    directory_path = "/run/media/LB/LB_09_1tb/Archivio LB"
     today_year = date.today().year
     
     print("Calcolo dimensione attuale della cartella...")
@@ -134,7 +134,7 @@ def main():
         print(f"Dimensione di {directory_name(directory_path)} nel {year}: {future_size:.2f} GB")
 
 def main1():
-    overview("/home/samspeed711/Simulazione archivio")
+    overview("/run/media/LB/LB_09_1tb/Archivio LB")
 
 if __name__ == "__main__":
-    main1()
+    main()
